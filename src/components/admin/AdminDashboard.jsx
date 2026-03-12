@@ -111,19 +111,31 @@ export default function AdminDashboard() {
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "24px 20px 60px" }}>
 
         {/* Tab bar */}
-        <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: 4, marginBottom: 28, border: "1px solid rgba(255,255,255,0.07)" }}>
+        <div style={{
+          display: "flex", gap: 4,
+          background: "rgba(255,255,255,0.03)",
+          borderRadius: 14, padding: 4, marginBottom: 28,
+          border: "1px solid rgba(255,255,255,0.07)",
+          overflowX: "auto",
+          WebkitOverflowScrolling: "touch",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+        }}>
           {TABS.map(t => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
               style={{
-                flex: 1, padding: "10px 4px", border: "none", borderRadius: 10,
+                flex: "1 0 auto",
+                minWidth: 80,
+                padding: "10px 12px", border: "none", borderRadius: 10,
                 background: tab === t.id ? accent : "transparent",
                 color:      tab === t.id ? "#08080f" : "rgba(255,255,255,0.4)",
                 fontWeight: tab === t.id ? 700 : 400,
                 fontSize: 11,
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
                 transition: "all 0.2s",
+                whiteSpace: "nowrap",
               }}
             >
               <Icon d={t.icon} size={13} s="currentColor" />
