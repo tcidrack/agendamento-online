@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Build
+build/
+
+# Variáveis de ambiente — NUNCA subir para o git
+.env
+.env.local
+.env.production
+
+# Logs
+npm-debug.log*
+
+# Sistema
+.DS_Store
