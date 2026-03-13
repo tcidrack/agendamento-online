@@ -2,9 +2,10 @@
 // HELPERS DE DATA / HORA / PREÇO
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Retorna a data de hoje no formato "YYYY-MM-DD" */
+/** Retorna a data de hoje no formato "YYYY-MM-DD" (fuso local) */
 export function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 /** Formata "YYYY-MM-DD" → "DD/MM/YYYY" */
@@ -21,7 +22,7 @@ export function fmtPrice(val) {
   });
 }
 
-/** Retorna hora atual como "HH:MM" */
+/** Retorna hora atual como "HH:MM" (fuso local) */
 export function nowTimeStr() {
   const n = new Date();
   return `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
@@ -37,15 +38,15 @@ export function isSlotPast(dateStr, slotTime) {
 // HELPERS DE FATURAMENTO
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** "YYYY-MM-DD" do último domingo */
+/** "YYYY-MM-DD" do último domingo (fuso local) */
 export function startOfWeek() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() - d.getDay());
-  return d.toISOString().slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** "YYYY-MM-DD" do primeiro dia do mês atual */
+/** "YYYY-MM-DD" do primeiro dia do mês atual (fuso local) */
 export function startOfMonth() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
@@ -133,3 +134,4 @@ export const toB64 = (file) =>
     r.onerror = rej;
     r.readAsDataURL(file);
   });
+  
